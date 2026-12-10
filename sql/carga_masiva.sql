@@ -86,3 +86,4 @@ BEGIN
     RAISE NOTICE 'Carga completada. Staging: %, Nuevos -> cat: %, prod: %, cli: %, ven: %, det: %',
         v_total_staging, v_categorias, v_productos, v_clientes, v_ventas, v_detalles;
 END;
+$$;
