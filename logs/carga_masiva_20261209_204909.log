@@ -1,0 +1,21 @@
+[2026-12-09 20:49:09] INICIO - Proceso de carga masiva
+[2026-12-09 20:49:09] Archivo recibido: data/muestra_prueba.csv
+[2026-12-09 20:49:09] Archivo de log: /home/luisrdev/Documentos/bases de datos 2/SBD2_202202331_practica_VD2026/logs/carga_masiva_20261209_204909.log
+[2026-12-09 20:49:09] Paso 1/3: Limpiando staging_ventas...
+TRUNCATE TABLE
+[2026-12-09 20:49:10] Paso 2/3: Cargando CSV hacia staging_ventas...
+COPY 5
+[2026-12-09 20:49:10] Paso 3/3: Ejecutando sp_procesar_carga_masiva()...
+NOTICE:  Carga completada. Staging: 5, Nuevos -> cat: 0, prod: 0, cli: 0, ven: 1, det: 1
+CALL
+[2026-12-09 20:49:10] Resultado actual en la base de datos:
+        tabla         |  total  
+----------------------+---------
+ categorias           |       8
+ productos            |      50
+ clientes             |    2000
+ ventas               |  333310
+ detalle_venta        | 1000002
+ bitacora_operaciones |       5
+(6 rows)
+[2026-12-09 20:49:11] ESTADO: EXITO - Carga masiva finalizada correctamente.

@@ -1,0 +1,5 @@
+[2026-12-09 20:48:51] INICIO - Proceso de carga masiva
+[2026-12-09 20:48:51] Archivo recibido: data/no_existe.csv
+[2026-12-09 20:48:51] Archivo de log: /home/luisrdev/Documentos/bases de datos 2/SBD2_202202331_practica_VD2026/logs/carga_masiva_20261209_204851.log
+[2026-12-09 20:48:51] ERROR: El archivo no existe o no es un archivo regular: data/no_existe.csv
+[2026-12-09 20:48:51] ESTADO: ERROR

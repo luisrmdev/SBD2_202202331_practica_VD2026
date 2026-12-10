@@ -1,0 +1,6 @@
+id_detalle,id_venta,fecha_venta,codigo_cliente,nombre_cliente,correo_cliente,codigo_producto,nombre_producto,categoria,cantidad,precio_unitario
+1,1,2025-03-07,CLI-00999,Paula Gomez Lopez,cliente00999@ejemplo.example,PROD-0017,Pan dulce paquete,Panaderia,6,11.77
+2,1,2025-03-07,CLI-00999,Paula Gomez Lopez,cliente00999@ejemplo.example,PROD-0036,Audifonos basicos,Electronica,2,63.31
+3,1,2025-03-07,CLI-00999,Paula Gomez Lopez,cliente00999@ejemplo.example,PROD-0037,Cable USB 1 m,Electronica,1,26.29
+4,2,2025-09-05,CLI-00932,Jorge Vargas Morales,cliente00932@ejemplo.example,PROD-0003,Azucar 1 kg,Abarrotes,7,8.98
+9000001,900001,2026-12-09,CLI-00999,Paula Gomez Lopez,cliente00999@ejemplo.example,PROD-0017,Pan dulce paquete,Panaderia,3,12.00
