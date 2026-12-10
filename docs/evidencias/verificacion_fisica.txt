@@ -1,0 +1,63 @@
+=== INSTANCIAS ACTIVAS EN DOCKER ===
+NAMES          IMAGE         PORTS                                                   STATUS
+pg_recovery    postgres:17   5432/tcp, 0.0.0.0:5435->5435/tcp, [::]:5435->5435/tcp   Up 9 seconds
+pg_principal   postgres:17   0.0.0.0:5434->5432/tcp, [::]:5434->5432/tcp             Up 2 hours (healthy)
+
+=== VERIFICACION DE pg_hba.conf Y wal_level EN pg_principal ===
+ wal_level 
+-----------
+ replica
+(1 row)
+
+ line_number | type  |   database    |  user_name   |  address  |  auth_method  
+-------------+-------+---------------+--------------+-----------+---------------
+           1 | host  | {replication} | {replicador} | all       | scram-sha-256
+         118 | local | {all}         | {all}        |           | trust
+         120 | host  | {all}         | {all}        | 127.0.0.1 | trust
+         122 | host  | {all}         | {all}        | ::1       | trust
+         125 | local | {replication} | {all}        |           | trust
+(5 rows)
+
+
+=== PUERTO, VERSION Y BASES DE DATOS EN pg_recovery ===
+ port 
+------
+ 5435
+(1 row)
+
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+                                                        List of databases
+       Name        |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges   
+-------------------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------
+ postgres          | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
+ template0         | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres          +
+                   |          |          |                 |            |            |        |           | postgres=CTc/postgres
+ template1         | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres          +
+                   |          |          |                 |            |            |        |           | postgres=CTc/postgres
+ ventas_db         | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
+ ventas_restaurada | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
+(5 rows)
+
+
+=== CONTEOS Y ULTIMAS VENTAS EN pg_recovery (ventas_db) ===
+        tabla         |  total  
+----------------------+---------
+ categorias           |       8
+ productos            |      50
+ clientes             |    2000
+ ventas               |  333311
+ detalle_venta        | 1000003
+ bitacora_operaciones |       7
+(6 rows)
+
+ id_venta | fecha_venta | id_cliente 
+----------+-------------+------------
+   900002 | 2026-12-10  |       1136
+   900001 | 2026-12-09  |       1116
+   333309 | 2026-12-10  |       1136
+(3 rows)
+

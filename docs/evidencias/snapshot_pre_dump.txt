@@ -1,0 +1,30 @@
+        tabla         |  total  
+----------------------+---------
+ categorias           |       8
+ productos            |      50
+ clientes             |    2000
+ ventas               |  333310
+ detalle_venta        | 1000002
+ staging_ventas       |       0
+ bitacora_operaciones |       6
+(7 rows)
+
+ total_lineas | total_unidades | monto_total_vendido 
+--------------+----------------+---------------------
+      1000002 |        4499061 |         96582258.93
+(1 row)
+
+ pares_duplicados 
+------------------
+                0
+(1 row)
+
+ id_evento |          fecha_hora           | tipo_operacion |                     tabla_afectada                     |                                                       descripcion                                                        
+-----------+-------------------------------+----------------+--------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------
+         6 | 2026-12-10 02:49:25.385873+00 | CARGA_MASIVA   | categorias, productos, clientes, ventas, detalle_venta | Staging leido: 5 | Nuevos -> categorias: 0, productos: 0, clientes: 0, ventas: 0, detalle_venta: 0
+         5 | 2026-12-10 02:49:10.865689+00 | CARGA_MASIVA   | categorias, productos, clientes, ventas, detalle_venta | Staging leido: 5 | Nuevos -> categorias: 0, productos: 0, clientes: 0, ventas: 1, detalle_venta: 1
+         4 | 2026-12-10 02:45:57.505473+00 | INSERT         | ventas, detalle_venta                                  | Nueva venta id=333309 | cliente=CLI-00001 | producto=PROD-0001 | cantidad=2 | precio_unitario=14.50
+         3 | 2026-12-10 02:45:57.505473+00 | DELETE         | productos                                              | Producto eliminado: PROD-PRUEBA (id=51, nombre=Producto temporal editado, id_categoria=1)
+         2 | 2026-12-10 02:45:57.505473+00 | UPDATE         | productos                                              | Producto PROD-PRUEBA (id=51) actualizado: nombre [Producto temporal -> Producto temporal editado], id_categoria [1 -> 1]
+(5 rows)
+
