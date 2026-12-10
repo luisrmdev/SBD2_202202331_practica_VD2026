@@ -1,0 +1,7 @@
+data/ventas.csv
+    
+pgdata*/
+backups/
+
+.DS_Store
+*.swp
