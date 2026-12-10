@@ -10,7 +10,7 @@ services:
     ports:
       - "5434:5432"
     volumes:
-      - pg_data_principal:/var/lib/postgesql/data
+      - pg_data_principal:/var/lib/postgresql/data
       - ./sql:/sql:z
       - ./data:/datos:z
       - ./backups:/backups:z
@@ -28,7 +28,7 @@ services:
     ports:
       - "5435:5435"
     volumes:
-      - ./backups:/fisico/pgdata_recovery:/var/lib/postgresql/data:z
+      - ./backups/fisico/pgdata_recovery:/var/lib/postgresql/data:z
 
 volumes:
-  pgdata_principal:
+  pg_data_principal:
